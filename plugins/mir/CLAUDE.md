@@ -23,7 +23,7 @@ FIGMA has no PyPI release and has no OpenMIRLab checkpoint mirror.
 
 ## Capability map
 
-The Python map lists public GitHub installations. The browser map also includes DDC's public, sanitized source archive. Historical PyPI versions receive no further updates. A separate set of research/derivative
+The Python map lists public GitHub installations. The browser map also includes DDC's optional sanitized source archive. Historical PyPI versions receive no further updates. A separate set of research/derivative
 packages exists but stays private for now (no license clearance to
 redistribute, or a pending user call) — those aren't listed, since pointing
 someone at a repo they can't reach isn't a real recommendation.
@@ -69,7 +69,7 @@ Decode/downmix/resample in the host; changing a sample-rate label does not resam
 | --- | --- | --- |
 | Musical key | [`createSKey`](https://github.com/openmirlab/skey-infer/blob/main/js/README.md), 22050 Hz | Public source copy; 24 key probabilities and the package's own key map. Keep its ordinary-music acceptance and synthetic-input limits. |
 | Beats and downbeats | [`createBeatThis`](https://github.com/openmirlab/beat-this-infer/blob/main/js/README.md), 22050 Hz | Public source copy; small0/final0. Existing default `postprocessing: 'minimal'` stays; choose `'dbn'` explicitly or override per call. Preserve beat/downbeat logits. |
-| Music onsets | `createDDCOnset`, 44100 Hz; [public source/model card](https://huggingface.co/openmirlab/ddc-onset-onnx) | Use the model card's SHA-256-verified, immutable `source.tar.gz` and its `js/README.md`. The maintained Git repository is private. CHALLENGE graph, threshold 0.20; onset salience/times, not beat tracking. |
+| Music onsets | [`createDDCOnset`](https://github.com/openmirlab/ddc-onset-infer/blob/main/js/README.md), 44100 Hz | Public Git source copy; the model card's SHA-256-verified source archive remains an alternative. CHALLENGE graph, threshold 0.20; onset salience/times, not beat tracking. |
 | AudioSet tags | [`createEfficientAT`](https://github.com/openmirlab/efficientat-infer/blob/main/js/README.md), 32000 Hz | Public source copy; JS mn04 only. Whole-input 527 independent sigmoid scores plus native 384-D embedding; no event times or text-aligned embedding. Padding is explicit; no implicit ten-second windows. |
 | Rich chords | [`createLVChordia`](https://github.com/openmirlab/lv-chordia/blob/master/js/README.md), 22050 Hz | Public source copy plus separately installed `wasm-audio-resampler@2.0.0`; run `js/tools/prepare-assets.mjs` per guide. Package owns tuning/CQT, five-model graph and HMM; 301-state submission dictionary. Raw native frame endpoints and rounded public intervals differ; preserve both. Silence/very quiet numerical parity and synthetic impulse tuning remain known limits. |
 | Noncommercial key, onsets, basic chords or downbeats | [`createMadmom`](https://github.com/openmirlab/madmom-infer/blob/main/js/README.md), 44100 Hz, at least 6 s | Public source copy; `task: 'key'`, `'onsets'`, `'chords'` or `'downbeats'`. Chords: 25 labels on a 100 ms grid, with native tail endpoints. Downbeats: native eight-model ensemble/DBN. Neural and learned CRF assets are CC BY-NC-SA 4.0; source is separately BSD/MIT. |

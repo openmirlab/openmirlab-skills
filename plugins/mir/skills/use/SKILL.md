@@ -21,7 +21,7 @@ their own audio file** — not when they've been told a package name.
    default rather than dumping options.
 3. **Ground in the repo's CURRENT docs before showing any code.** Read the
    chosen package's README (GitHub, or local checkout if present); for browser
-   work also read its `js/README.md` (DDC: the public HF source archive) for the
+   work also read its `js/README.md` (DDC: public Git or the pinned HF archive) for the
    current API, model names, and CLI flags. APIs and model registries change;
    teaching from memory produces plausible-but-dead code. Cite the version
    you're teaching against.
