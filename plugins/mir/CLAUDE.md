@@ -23,7 +23,7 @@ FIGMA has no PyPI release and has no OpenMIRLab checkpoint mirror.
 
 ## Capability map
 
-Only packages a user outside the org can actually install from a public GitHub repository are listed here. Historical PyPI versions receive no further updates. A separate set of research/derivative
+The Python map lists public GitHub installations. The browser map also includes DDC's public, sanitized source archive. Historical PyPI versions receive no further updates. A separate set of research/derivative
 packages exists but stays private for now (no license clearance to
 redistribute, or a pending user call) — those aren't listed, since pointing
 someone at a repo they can't reach isn't a real recommendation.
@@ -52,6 +52,52 @@ someone at a repo they can't reach isn't a real recommendation.
 | Rank music genre/subgenre labels | `maest-infer` | `pip install git+https://github.com/openmirlab/maest-infer.git`; use the repository revision for the additive genre task API | Discogs genre affinities, not mood, energy or instrument measurements. The task API supports whole tracks, explicit start/end segments, and curves; see its README. Scores are independent sigmoid activations, not calibrated probabilities. AGPL-3.0 — check license fit |
 | Synthesize guitar audio from control signals (DDSP) | `ddsp-guitar-infer` | `pip install git+https://github.com/openmirlab/ddsp-guitar-infer.git` | Public GitHub source install. String-wise DDSP synth |
 | Generate audio continuations (research) | `jukebox-infer` | `pip install git+https://github.com/openmirlab/jukebox-infer.git` | `JukeboxSession` provides explicit load/infer/release lifecycle; large checkpoints (~6.2GB) remain lazy and package-owned |
+
+## Browser JavaScript / ONNX routes
+
+Browser route APIs checked against delivery-source JS guides on 2026-12-04.
+Final source/artifact pins belong to the corresponding delivery handoff.
+
+For browser tasks, read the linked **JS guide**, select the reviewed source commit
+from its model-card/delivery handoff, and copy its runtime modules and notices.
+These are source entries, not published npm modules. Python installation does not
+install them. The application supplies `onnxruntime-web@1.23.2`, its matching
+served runtime/WASM files, and finite mono Float32Array PCM at the stated rate.
+Decode/downmix/resample in the host; changing a sample-rate label does not resample.
+
+| Task | Factory and PCM rate | Installation / native result boundary |
+| --- | --- | --- |
+| Musical key | [`createSKey`](https://github.com/openmirlab/skey-infer/blob/main/js/README.md), 22050 Hz | Public source copy; 24 key probabilities and the package's own key map. Keep its ordinary-music acceptance and synthetic-input limits. |
+| Beats and downbeats | [`createBeatThis`](https://github.com/openmirlab/beat-this-infer/blob/main/js/README.md), 22050 Hz | Public source copy; small0/final0. Existing default `postprocessing: 'minimal'` stays; choose `'dbn'` explicitly or override per call. Preserve beat/downbeat logits. |
+| Music onsets | `createDDCOnset`, 44100 Hz; [public source/model card](https://huggingface.co/openmirlab/ddc-onset-onnx) | Use the model card's SHA-256-verified, immutable `source.tar.gz` and its `js/README.md`. The maintained Git repository is private. CHALLENGE graph, threshold 0.20; onset salience/times, not beat tracking. |
+| AudioSet tags | [`createEfficientAT`](https://github.com/openmirlab/efficientat-infer/blob/main/js/README.md), 32000 Hz | Public source copy; JS mn04 only. Whole-input 527 independent sigmoid scores plus native 384-D embedding; no event times or text-aligned embedding. Padding is explicit; no implicit ten-second windows. |
+| Rich chords | [`createLVChordia`](https://github.com/openmirlab/lv-chordia/blob/master/js/README.md), 22050 Hz | Public source copy plus separately installed `wasm-audio-resampler@2.0.0`; run `js/tools/prepare-assets.mjs` per guide. Package owns tuning/CQT, five-model graph and HMM; 301-state submission dictionary. Raw native frame endpoints and rounded public intervals differ; preserve both. Silence/very quiet numerical parity and synthetic impulse tuning remain known limits. |
+| Noncommercial key, onsets, basic chords or downbeats | [`createMadmom`](https://github.com/openmirlab/madmom-infer/blob/main/js/README.md), 44100 Hz, at least 6 s | Public source copy; `task: 'key'`, `'onsets'`, `'chords'` or `'downbeats'`. Chords: 25 labels on a 100 ms grid, with native tail endpoints. Downbeats: native eight-model ensemble/DBN. Neural and learned CRF assets are CC BY-NC-SA 4.0; source is separately BSD/MIT. |
+
+The four new artifact families live at
+[DDC](https://huggingface.co/openmirlab/ddc-onset-onnx),
+[EfficientAT](https://huggingface.co/openmirlab/efficientat-onnx),
+[LV-Chordia](https://huggingface.co/openmirlab/lv-chordia-onnx), and
+[madmom](https://huggingface.co/openmirlab/madmom-onnx).
+Their **source package metadata** owns immutable resolve revisions and hashes;
+use factory defaults after installing the reviewed source. Read the model card
+for any source-archive pin. A URL override must retain the package's required
+hash verification. Keep hashes out of this routing cache.
+
+HF serves downloadable files. The browser executes locally through ORT; this
+delivery does not create a hosted HTTP inference endpoint. Model entries own DSP,
+post-processing, sessions and integrity checks; consumer adapters only decode audio,
+select options and map results. Preserve Python workflows and defaults separately,
+including LV's existing bundled-weight exception.
+
+Read each JS guide's cancellation/lifecycle and tested-platform limits. Serialize
+analysis/disposal per instance. AbortSignal is cooperative around work; synchronous
+DSP and running ORT calls are not preempted. For the four new entries, Chromium/WASM evidence does not imply
+Worker, mobile, Safari, Firefox, streaming or arbitrary-chunk equivalence.
+For rights, retain DDC's MIT notices; EfficientAT's repository MIT plus the actual
+author checkpoint clarification; LV's MIT/ISC notices and separate LGPL Soxr
+source/rebuild/replacement route; and madmom's noncommercial weight terms. The
+complete stack does not inherit one blanket license from the JS entry.
 
 ## SheetSage2 and shared transcription
 

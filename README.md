@@ -26,6 +26,7 @@ Not applicable: this routing plugin introduces no research model or single paper
 - Match source separation, transcription, chords, tagging, analysis and DSP tasks to public packages.
 - Show package-specific installation, usage and licensing guidance grounded in each repo's current README.
 - Surface relevant limitations such as checkpoint licenses and historical PyPI versions.
+- Route browser ONNX work to model-owned JavaScript entries with source-copy installation.
 
 ## Scope
 
@@ -53,9 +54,25 @@ After installing the plugin, ask its usage skill for a concrete workflow:
 
 The skill checks the relevant package's current README, then gives an install command and a runnable example for your input.
 
+For local browser inference, try:
+
+```text
+/mir:use Run EfficientAT mn04 in my browser with JavaScript and show how to install it.
+```
+
+The [browser capability map](plugins/mir/CLAUDE.md#browser-javascript--onnx-routes)
+links S-KEY, Beat This!, DDC onset, EfficientAT mn04, LV-Chordia and madmom JS
+guides. Copy a reviewed source revision, install matching ONNX Runtime and follow
+the model's PCM contract; these entries need no npm publication or Python bridge.
+DDC's public source comes from its HF model card's sanitized archive. LV needs a
+separately installed Soxr dependency and asset preparation. madmom weights are
+noncommercial. HF hosts immutable files; inference runs in your browser, without
+a new HTTP inference endpoint. Model code owns DSP and decoding of model outputs;
+your app owns file decoding and resampling into the required PCM rate.
+
 ## The toolbox
 
-Maintained packages install from their public GitHub repositories with `pip install git+https://github.com/openmirlab/<name>.git`. Existing PyPI versions are historical snapshots and receive no new releases. For pytimestretch, follow its [uv installation
+Maintained Python packages install from their public GitHub repositories with `pip install git+https://github.com/openmirlab/<name>.git`. Existing PyPI versions are historical snapshots and receive no new releases. For pytimestretch, follow its [uv installation
 guide](https://github.com/openmirlab/pytimestretch#install), including native
 source-build requirements or the matching Actions wheel. For pyqmdsp, use its
 [uv installation guide](https://github.com/openmirlab/pyqmdsp#install); source
@@ -116,7 +133,7 @@ this plugin is a routing aid, not the runtime source of checkpoint truth.
 Validate the marketplace manifest and skill frontmatter from a checkout:
 
 ```bash
-python3 tools/validate.py
+uv run --no-project --python 3.12 python tools/validate.py
 ```
 
 When updating package guidance, check the target package's current README and public install status first. Keep `plugins/mir/CLAUDE.md` aligned with its actual task and package coverage.
