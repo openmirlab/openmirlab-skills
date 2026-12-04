@@ -64,7 +64,7 @@ The [browser capability map](plugins/mir/CLAUDE.md#browser-javascript--onnx-rout
 links S-KEY, Beat This!, DDC onset, EfficientAT mn04, LV-Chordia and madmom JS
 guides. Copy a reviewed source revision, install matching ONNX Runtime and follow
 the model's PCM contract; these entries need no npm publication or Python bridge.
-DDC's public source comes from its HF model card's sanitized archive. LV needs a
+DDC now has public Git source; its earlier sanitized HF archive remains usable. LV needs a
 separately installed Soxr dependency and asset preparation. madmom weights are
 noncommercial. HF hosts immutable files; inference runs in your browser, without
 a new HTTP inference endpoint. Model code owns DSP and decoding of model outputs;

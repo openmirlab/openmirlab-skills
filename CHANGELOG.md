@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-12-04
+
+- Route DDC to its newly public GitHub source and installation guide; keep its
+  earlier pinned HF source archive as an alternative. Runtime/model pins are unchanged.
+
 ## 0.2.0 — 2026-12-04
 
 - Add source-copy browser ONNX routes for DDC onset, EfficientAT mn04,
