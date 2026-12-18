@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — 2026-12-18
+
+- Route 12-stem separation to the public `deformer-infer` package (Meta DeFormer-S/M),
+  with its non-commercial, gated-weight licence note and memory profile.
+
 ## 0.2.1 — 2026-12-04
 
 - Route DDC to its newly public GitHub source and installation guide; keep its

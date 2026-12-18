@@ -85,6 +85,7 @@ checkouts require recursive submodules and C/C++17.
 | Song structure (BPM, beats, downbeats, segments) | [all-in-one-infer](https://github.com/openmirlab/all-in-one-infer) | GitHub |
 | Beat/downbeat/onset DSP primitives (modernized madmom) | [madmom-infer](https://github.com/openmirlab/madmom-infer) | GitHub |
 | Source separation (vocals/drums/bass/other) | [demucs-infer](https://github.com/openmirlab/demucs-infer) | GitHub |
+| 12 instrument-family stems (drums, bass, vocals, piano, guitars, wind, keys, strings, sfx, …) | [deformer-infer](https://github.com/openmirlab/deformer-infer) | GitHub; weights CC BY-NC 4.0 and gated; about 5 GB GPU memory for DeFormer-M |
 | SOTA vocal separation | [bs-roformer-infer](https://github.com/openmirlab/bs-roformer-infer) · [melband-roformer-infer](https://github.com/openmirlab/melband-roformer-infer) | GitHub |
 | Alternative multi-stem / drum-stem separation | [mdxnet-infer](https://github.com/openmirlab/mdxnet-infer) | GitHub |
 | AudioSet tagging and native clip embeddings | [efficientat-infer](https://github.com/openmirlab/efficientat-infer) · [panns-infer](https://github.com/openmirlab/panns-infer) | GitHub; mn04/mn10 or CNN14; compare accuracy on your own sounds |
