@@ -4,6 +4,8 @@
 
 - Route 12-stem separation to the public `deformer-infer` package (Meta DeFormer-S/M),
   with its non-commercial, gated-weight licence note and memory profile.
+- Point long deformer-infer inputs to `separate_to_files()` / the CLI, which stream stems
+  to disk with flat host RAM.
 
 ## 0.2.1 — 2026-12-04
 
